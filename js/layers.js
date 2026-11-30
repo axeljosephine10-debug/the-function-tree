@@ -58,7 +58,7 @@ addLayer("f", {
     baseResource: "points", // Name of resource prestige is based on
     baseAmount() {return player.points}, // Get the current amount of baseResource
     type: "none", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 1, // Prestige currency exponent
+    exponent: 6.10, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new Decimal(1)
         return mult
@@ -721,13 +721,13 @@ addLayer("f", {
             unlocked(){ 
                 return hasUpgrade("f",11)&&player.f.ftype==0
             },
-            canAfford(){return player.points.gte(1)},
+            canAfford(){return player.points.gte(0)},
             pay(){return player.points=player.points.minus(1)}
         },
         13:{
             title:"III",
             description(){return "Add 0.25 to the factor of x."},
-            cost(){return new Decimal(2)},
+            cost(){return new Decimal(1)},
             unlocked(){ 
                 return hasUpgrade("f",12)&&player.f.ftype==0
             },
@@ -737,7 +737,7 @@ addLayer("f", {
         14:{
             title:"IV",
             description(){return "Add a number which is based on points to x."},
-            cost(){return new Decimal(5)},
+            cost(){return new Decimal(2)},
             unlocked(){ 
                 return hasUpgrade("f",13)&&player.f.ftype==0
             },
@@ -749,7 +749,7 @@ addLayer("f", {
         15:{
             title:"V",
             description(){return "Add a number which is based on the adder of x to the factor of x."},
-            cost(){return new Decimal(20)},
+            cost(){return new Decimal(4)},
             unlocked(){ 
                 return hasUpgrade("f",14)&&player.f.ftype==0
             },
@@ -761,7 +761,7 @@ addLayer("f", {
         21:{
             title:"VI",
             description(){return "Points can grow the factor of x"},
-            cost(){return new Decimal(30)},
+            cost(){return new Decimal(6)},
             unlocked(){ 
                 return hasUpgrade("f",15)&&player.f.ftype==0
             },
@@ -773,7 +773,7 @@ addLayer("f", {
         22:{
             title:"VII",
             description(){return "Upgrade V also affects the adder of x with a stronger effect"},
-            cost(){return new Decimal(50)},
+            cost(){return new Decimal(7)},
             unlocked(){ 
                 return hasUpgrade("f",21)&&player.f.ftype==0
             },
@@ -783,7 +783,7 @@ addLayer("f", {
         23:{
             title:"VIII",
             description(){return player.f.isSacrifice ? "Unlock a new upgrade." : "Unlock sacrifice."},
-            cost(){return new Decimal(100)},
+            cost(){return new Decimal(50)},
             unlocked(){ 
                 return hasUpgrade("f",22)&&player.f.ftype==0
             },
@@ -793,7 +793,7 @@ addLayer("f", {
         24:{
             title:"IX",
             description(){return "The adder of x is 2 times bigger."},
-            cost(){return new Decimal(60)},
+            cost(){return new Decimal(20)},
             unlocked(){ 
                 return hasUpgrade("f",23)&&player.f.ftype==0&&player.f.isSacrifice
             },
@@ -803,7 +803,7 @@ addLayer("f", {
         25:{
             title:"X",
             description(){return "The factor of x is 2 times bigger."},
-            cost(){return new Decimal(75)},
+            cost(){return new Decimal(40)},
             unlocked(){ 
                 return hasUpgrade("f",24)&&player.f.ftype==0&&player.f.isSacrifice
             },
@@ -813,7 +813,7 @@ addLayer("f", {
         31:{
             title:"XI",
             description(){return "Multiply the adder of x based on the factor of x."},
-            cost(){return new Decimal(90)},
+            cost(){return new Decimal(40)},
             unlocked(){ 
                 return hasUpgrade("f",25)&&player.f.ftype==0&&player.f.isSacrifice
             },
@@ -825,7 +825,7 @@ addLayer("f", {
         32:{
             title:"XII",
             description(){return "Sacrifice formula is better."},
-            cost(){return new Decimal(120)},
+            cost(){return new Decimal(50)},
             unlocked(){ 
                 return hasUpgrade("f",31)&&player.f.ftype==0&&player.f.isSacrifice
             },
@@ -835,7 +835,7 @@ addLayer("f", {
         33:{
             title:"XIII",
             description(){return "The exponent of x can grow the factor of x."},
-            cost(){return new Decimal(150)},
+            cost(){return new Decimal(40)},
             unlocked(){ 
                 return hasUpgrade("f",32)&&player.f.ftype==0&&player.f.isSacrifice
             },
@@ -847,7 +847,7 @@ addLayer("f", {
         34:{
             title:"XIV",
             description(){return "The exponent of x can grow the adder of x."},
-            cost(){return new Decimal(175)},
+            cost(){return new Decimal(20)},
             unlocked(){ 
                 return hasUpgrade("f",33)&&player.f.ftype==0&&player.f.isSacrifice
             },
@@ -859,7 +859,7 @@ addLayer("f", {
         35:{
             title:"XV",
             description(){return "Unlock challenges."},
-            cost(){return new Decimal(200)},
+            cost(){return new Decimal(0)},
             unlocked(){ 
                 return hasUpgrade("f",34)&&player.f.ftype==0&&player.f.isSacrifice
             },
@@ -869,7 +869,7 @@ addLayer("f", {
         41:{
             title:"XVI",
             description(){return "Each upgrade in this row you've bought adds 10 to the base adder of x."},
-            cost(){return new Decimal(125)},
+            cost(){return new Decimal(45)},
             unlocked(){ 
                 return hasChallenge("f",12)&&player.f.ftype==0
             },
@@ -879,7 +879,7 @@ addLayer("f", {
         42:{
             title:"XVII",
             description(){return "Points can grow their gain after slog."},
-            cost(){return new Decimal(145)},
+            cost(){return new Decimal(40)},
             unlocked(){ 
                 return hasUpgrade("f",41)&&player.f.ftype==0
             },
@@ -891,7 +891,7 @@ addLayer("f", {
         43:{
             title:"XVIII",
             description(){return "Upgrade VI's effect is stronger."},
-            cost(){return new Decimal(250)},
+            cost(){return new Decimal(60)},
             unlocked(){ 
                 return hasUpgrade("f",42)&&player.f.ftype==0
             },
@@ -901,7 +901,7 @@ addLayer("f", {
         44:{
             title:"XIX",
             description(){return "The adder of x boosts itself."},
-            cost(){return new Decimal(340)},
+            cost(){return new Decimal(50)},
             unlocked(){ 
                 return hasUpgrade("f",43)&&player.f.ftype==0
             },
@@ -913,7 +913,7 @@ addLayer("f", {
         45:{
             title:"XX",
             description(){return "The factor of x boosts itself, unlock a new challenge."},
-            cost(){return new Decimal(500)},
+            cost(){return new Decimal(10)},
             unlocked(){ 
                 return hasUpgrade("f",44)&&player.f.ftype==0
             },
@@ -925,7 +925,7 @@ addLayer("f", {
         51:{
             title:"XXI",
             description(){return "Sacrifice exp-divider is 40 instead of 50."},
-            cost(){return new Decimal(700)},
+            cost(){return new Decimal(200)},
             unlocked(){ 
                 return inChallenge("f",22)&&player.f.ftype==0&&player.f.exp.gte(5)
             },
@@ -935,7 +935,7 @@ addLayer("f", {
         52:{
             title:"XXII",
             description(){return "Sacrifice exp-divider is 30 instead of 40."},
-            cost(){return new Decimal(800)},
+            cost(){return new Decimal(200)},
             unlocked(){ 
                 return inChallenge("f",22)&&player.f.ftype==0&&player.f.exp.gte(12.5)
             },
@@ -945,7 +945,7 @@ addLayer("f", {
         61:{
             title:"I",
             description(){return "Generate 1.1 points per second."},
-            cost(){return new Decimal(1)},
+            cost(){return new Decimal(0)},
             unlocked(){ 
                 return player.f.unlocked&&player.f.ftype==1
             },
@@ -955,7 +955,7 @@ addLayer("f", {
         62:{
             title:"II",
             description(){return "Add a number to x based on points."},
-            cost(){return new Decimal(0.25)},
+            cost(){return new Decimal(0.01)},
             unlocked(){ 
                 return hasUpgrade("f",61)&&player.f.ftype==1
             },
@@ -967,7 +967,7 @@ addLayer("f", {
         63:{
             title:"III",
             description(){return "γ is subtracted by 10."},
-            cost(){return new Decimal(3)},
+            cost(){return new Decimal(0)},
             unlocked(){ 
                 return hasUpgrade("f",62)&&player.f.ftype==1
             },
@@ -977,7 +977,7 @@ addLayer("f", {
         64:{
             title:"IV",
             description(){return "Add 0.4 to the factor of x."},
-            cost(){return new Decimal(6)},
+            cost(){return new Decimal(3)},
             unlocked(){ 
                 return hasUpgrade("f",63)&&player.f.ftype==1
             },
@@ -987,7 +987,7 @@ addLayer("f", {
         65:{
             title:"V",
             description(){return "Add a number to x based on the exponent of x."},
-            cost(){return new Decimal(10)},
+            cost(){return new Decimal(2)},
             unlocked(){ 
                 return hasUpgrade("f",64)&&player.f.ftype==1
             },
@@ -999,7 +999,7 @@ addLayer("f", {
         71:{
             title:"VI",
             description(){return "Add a number to the factor of x based on points."},
-            cost(){return new Decimal(15)},
+            cost(){return new Decimal(4)},
             unlocked(){ 
                 return hasUpgrade("f",65)&&player.f.ftype==1
             },
@@ -1011,7 +1011,7 @@ addLayer("f", {
         72:{
             title:"VII",
             description(){return "γ is subtracted by 20."},
-            cost(){return new Decimal(30)},
+            cost(){return new Decimal(3)},
             unlocked(){ 
                 return hasUpgrade("f",71)&&player.f.ftype==1
             },
@@ -1021,7 +1021,7 @@ addLayer("f", {
         73:{
             title:"VIII",
             description(){return "Boost the adder of x based on the factor of x."},
-            cost(){return new Decimal(37)},
+            cost(){return new Decimal(3)},
             unlocked(){ 
                 return hasUpgrade("f",72)&&player.f.ftype==1
             },
@@ -1033,7 +1033,7 @@ addLayer("f", {
         74:{
             title:"IX",
             description(){return "Sacrifice formula is better."},
-            cost(){return new Decimal(50)},
+            cost(){return new Decimal(5)},
             unlocked(){ 
                 return hasUpgrade("f",73)&&player.f.ftype==1
             },
@@ -1043,7 +1043,7 @@ addLayer("f", {
         75:{
             title:"X",
             description(){return "Unlock charger."},
-            cost(){return new Decimal(50)}, 
+            cost(){return new Decimal(5)}, 
             unlocked(){ 
                 return hasUpgrade("f",74)&&player.f.ftype==1
             },
@@ -1053,7 +1053,7 @@ addLayer("f", {
         81:{
             title:"XI",
             description(){return "Add a number based on the level of adder charger to the factor of x."},
-            cost(){return new Decimal(90)}, 
+            cost(){return new Decimal(5)}, 
             unlocked(){ 
                 return hasUpgrade("f",75)&&player.f.ftype==1
             },
@@ -1065,7 +1065,7 @@ addLayer("f", {
         82:{
             title:"XII",
             description(){return "γ is subtracted by a number based on your points."},
-            cost(){return new Decimal(110)},
+            cost(){return new Decimal(5)},
             unlocked(){ 
                 return hasUpgrade("f",81)&&player.f.ftype==1
             },
@@ -1077,7 +1077,7 @@ addLayer("f", {
         83:{
             title:"XIII",
             description(){return "Reduce the cost of charging adder."},
-            cost(){return new Decimal(150)},
+            cost(){return new Decimal(50)},
             unlocked(){ 
                 return hasUpgrade("f",82)&&player.f.ftype==1
             },
@@ -1087,7 +1087,7 @@ addLayer("f", {
         84:{
             title:"XIV",
             description(){return "The factor of x is 4x bigger."},
-            cost(){return new Decimal(200)},
+            cost(){return new Decimal(40)},
             unlocked(){ 
                 return hasUpgrade("f",83)&&player.f.ftype==1
             },
@@ -1097,7 +1097,7 @@ addLayer("f", {
         85:{
             title:"XV",
             description(){return "Unlock a new charger."},
-            cost(){return new Decimal(250)},
+            cost(){return new Decimal(0)},
             unlocked(){ 
                 return hasUpgrade("f",84)&&player.f.ftype==1
             },
@@ -1110,7 +1110,7 @@ addLayer("f", {
         91:{
             title:"XVI",
             description(){return "Each upgrade in this row reduces γ by 15."},
-            cost(){return new Decimal(300)},
+            cost(){return new Decimal(40)},
             unlocked(){ 
                 return hasUpgrade("f",85)&&player.f.ftype==1
             },
@@ -1123,7 +1123,7 @@ addLayer("f", {
         92:{
             title:"XVII",
             description(){return "Sacrifice formula is stronger."},
-            cost(){return new Decimal(325)},
+            cost(){return new Decimal(80)},
             unlocked(){ 
                 return hasUpgrade("f",91)&&player.f.ftype==1
             },
@@ -1136,7 +1136,7 @@ addLayer("f", {
         93:{
             title:"XVIII",
             description(){return "Upgrade VIII affects the adder of x again."},
-            cost(){return new Decimal(375)},
+            cost(){return new Decimal(67)},
             unlocked(){ 
                 return hasUpgrade("f",92)&&player.f.ftype==1
             },
@@ -1146,7 +1146,7 @@ addLayer("f", {
         94:{
             title:"XIX",
             description(){return "Reduce the cost exp. of charing adder and factor based on the adder and factor of x."},
-            cost(){return new Decimal(400)},
+            cost(){return new Decimal(80.80)},
             unlocked(){ 
                 return hasUpgrade("f",93)&&player.f.ftype==1
             },
@@ -1158,7 +1158,7 @@ addLayer("f", {
         95:{
             title:"XX",
             description(){return "Unlock Challenges."},
-            cost(){return new Decimal(500)},
+            cost(){return new Decimal(0)},
             unlocked(){ 
                 return hasUpgrade("f",94)&&player.f.ftype==1
             },
@@ -1168,7 +1168,7 @@ addLayer("f", {
         101:{
             title:"XXI",
             description(){return "Increase the effect exp. of charging adder by 0.1."},
-            cost(){return new Decimal(300)},
+            cost(){return new Decimal(40)},
             unlocked(){ 
                 return challengeCompletions("f",32)>0&&player.f.ftype==1
             },
@@ -1178,7 +1178,7 @@ addLayer("f", {
         102:{
             title:"XXII",
             description(){return "Add a number to x based on the level of factor charger."},
-            cost(){return new Decimal(370)},
+            cost(){return new Decimal(60)},
             unlocked(){ 
                 return hasUpgrade("f",101)&&player.f.ftype==1
             },
@@ -1190,7 +1190,7 @@ addLayer("f", {
         103:{
             title:"XXIII",
             description(){return "Reduce the cost exp. of charging factor by 3."},
-            cost(){return new Decimal(450)},
+            cost(){return new Decimal(90)},
             unlocked(){ 
                 return hasUpgrade("f",102)&&player.f.ftype==1
             },
@@ -1200,17 +1200,17 @@ addLayer("f", {
         104:{
             title:"XXIV",
             description(){return "The adder of x is 5 times larger."},
-            cost(){return new Decimal(510)},
+            cost(){return new Decimal(50)},
             unlocked(){ 
                 return hasUpgrade("f",103)&&player.f.ftype==1
             },
-            canAfford(){return player.points.gte(510)},
+            canAfford(){return player.points.gte(51)},
             pay(){return player.points=player.points.minus(510)},
         },
         105:{
             title:"XXV",
             description(){return "Unlock a new challenge."},
-            cost(){return new Decimal(700)},
+            cost(){return new Decimal(0)},
             unlocked(){ 
                 return hasUpgrade("f",103)&&player.f.ftype==1
             },
@@ -1220,7 +1220,7 @@ addLayer("f", {
         111:{
             title:"I",
             description(){return "Generate 1.1 points per second."},
-            cost(){return new Decimal(1)},
+            cost(){return new Decimal(0)},
             unlocked(){ 
                 return player.f.ftype==2
             },
@@ -1230,7 +1230,7 @@ addLayer("f", {
         112:{
             title:"II",
             description(){return "Points boost themselves."},
-            cost(){return new Decimal(1)},
+            cost(){return new Decimal(0)},
             unlocked(){ 
                 return hasUpgrade("f",111)&&player.f.ftype==2
             },
@@ -1242,7 +1242,7 @@ addLayer("f", {
         113:{
             title:"III",
             description(){return "Add 1 to x."},
-            cost(){return new Decimal(3)},
+            cost(){return new Decimal(1)},
             unlocked(){ 
                 return hasUpgrade("f",112)&&player.f.ftype==2
             },
@@ -1252,7 +1252,7 @@ addLayer("f", {
         114:{
             title:"IV",
             description(){return "The adder of x boosts itself."},
-            cost(){return new Decimal(6)},
+            cost(){return new Decimal(1)},
             unlocked(){ 
                 return hasUpgrade("f",113)&&player.f.ftype==2
             },
@@ -1264,7 +1264,7 @@ addLayer("f", {
         115:{
             title:"V",
             description(){return "Add 0.5 to the factor of x."},
-            cost(){return new Decimal(15)},
+            cost(){return new Decimal(1)},
             unlocked(){ 
                 return hasUpgrade("f",114)&&player.f.ftype==2
             },
@@ -1274,7 +1274,7 @@ addLayer("f", {
         121:{
             title:"VI",
             description(){return "Add a number to x based on points."},
-            cost(){return new Decimal(25)},
+            cost(){return new Decimal(1)},
             unlocked(){ 
                 return hasUpgrade("f",115)&&player.f.ftype==2
             },
@@ -1286,7 +1286,7 @@ addLayer("f", {
         122:{
             title:"VII",
             description(){return "Add a number to the factor of x based on points."},
-            cost(){return new Decimal(50)},
+            cost(){return new Decimal(6)},
             unlocked(){ 
                 return hasUpgrade("f",121)&&player.f.ftype==2
             },
@@ -1298,7 +1298,7 @@ addLayer("f", {
         123:{
             title:"VIII",
             description(){return "The factor of x boosts the adder of x."},
-            cost(){return new Decimal(100)},
+            cost(){return new Decimal(20)},
             unlocked(){ 
                 return hasUpgrade("f",122)&&player.f.ftype==2
             },
@@ -1310,7 +1310,7 @@ addLayer("f", {
         124:{
             title:"IX",
             description(){return "The adder of x boosts the factor of x."},
-            cost(){return new Decimal(140)},
+            cost(){return new Decimal(50)},
             unlocked(){ 
                 return hasUpgrade("f",123)&&player.f.ftype==2
             },
@@ -1322,7 +1322,7 @@ addLayer("f", {
         125:{
             title:"X",
             description(){return "Unlock function studies."},
-            cost(){return new Decimal(200)},
+            cost(){return new Decimal(0)},
             unlocked(){ 
                 return hasUpgrade("f",124)&&player.f.ftype==2
             },
@@ -1376,7 +1376,7 @@ addLayer("f", {
         141:{
             title:"21",
             description(){return "Upgrade VI affects to the factor of x with a weaker effect."},
-            cost(){return new Decimal(2)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&player.f.ftype==2
@@ -1401,7 +1401,7 @@ addLayer("f", {
         142:{
             title:"22",
             description(){return "Upgrade IX's effect is stronger based on total cubes."},
-            cost(){return new Decimal(3)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&player.f.ftype==2
@@ -1430,7 +1430,7 @@ addLayer("f", {
         143:{
             title:"21",
             description(){return "Reduce the cube cost exp. by 0.6"},
-            cost(){return new Decimal(1)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cube",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -1499,7 +1499,7 @@ addLayer("f", {
         153:{
             title:"33",
             description(){return "Multiply the factor of x based on points and unlock a challenge."},
-            cost(){return new Decimal(1)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cube",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&player.f.ftype==2
@@ -1551,7 +1551,7 @@ addLayer("f", {
         162:{
             title:"42",
             description(){return "Add 0.01 to base k."},
-            cost(){return new Decimal(2)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -1574,7 +1574,7 @@ addLayer("f", {
         171:{
             title:"51",
             description(){return "Reduce the cost exp. of charging adder by 5."},
-            cost(){return new Decimal(6)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&(player.f.ftype==2||player.f.ftype==3)
@@ -1597,7 +1597,7 @@ addLayer("f", {
         172:{
             title:"52",
             description(){return "Reduce the log-exp. of charging adder by 4."},
-            cost(){return new Decimal(7)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&(player.f.ftype==2||player.f.ftype==3)
@@ -1620,7 +1620,7 @@ addLayer("f", {
         173:{
             title:"53",
             description(){return "Reduce the cost exp. of charging factor by 6."},
-            cost(){return new Decimal(2)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -1643,7 +1643,7 @@ addLayer("f", {
         174:{
             title:"54",
             description(){return `Add 1 to base adder for each adder charger level.`},
-            cost(){return new Decimal(3)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -1668,7 +1668,7 @@ addLayer("f", {
         181:{
             title:"61",
             description(){return "Triple the adder of x and unlock a challenge."},
-            cost(){return new Decimal(6)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&player.f.ftype==2
@@ -1691,7 +1691,7 @@ addLayer("f", {
         182:{
             title:"61",
             description(){return "Expand formula is better and expanding  doesn't reset upgrades."},
-            cost(){return new Decimal(2)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -1714,7 +1714,7 @@ addLayer("f", {
         183:{
             title:"62",
             description(){return "Divide cube cost based on points."},
-            cost(){return new Decimal(2)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -1739,7 +1739,7 @@ addLayer("f", {
         184:{
             title:"63",
             description(){return "Boost study 62 and 54's effects based on total cubes."},
-            cost(){return new Decimal(4)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -1764,7 +1764,7 @@ addLayer("f", {
         191:{
             title:"71",
             description(){return "Add 25 to the base multiplier of x."},
-            cost(){return new Decimal(3)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&(player.f.ftype==2||player.f.ftype==3)
@@ -1787,7 +1787,7 @@ addLayer("f", {
         192:{
             title:"72",
             description(){return "Reduce the cost exp. of charging factor by 8."},
-            cost(){return new Decimal(5)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&(player.f.ftype==2||player.f.ftype==3)
@@ -1810,7 +1810,7 @@ addLayer("f", {
         193:{
             title:"73",
             description(){return "Reduce the cost-scaling in stage 3 of adder charger by 0.1."},
-            cost(){return new Decimal(4)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -1833,7 +1833,7 @@ addLayer("f", {
         201:{
             title:"81",
             description(){return "Sacrifice formula is better."},
-            cost(){return new Decimal(4)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&player.f.ftype==2
@@ -1856,7 +1856,7 @@ addLayer("f", {
         202:{
             title:"82",
             description(){return "Boost the adder and the factor of x based on the exponent of x."},
-            cost(){return new Decimal(4)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&player.f.ftype==2
@@ -1881,7 +1881,7 @@ addLayer("f", {
         203:{
             title:"83",
             description(){return "Add 0.2 to the effect exp. of charging adder and factor."},
-            cost(){return new Decimal(5)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&player.f.ftype==2
@@ -1904,7 +1904,7 @@ addLayer("f", {
         204:{
             title:"84",
             description(){return "1.3x point gain."},
-            cost(){return new Decimal(8)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&(player.f.ftype==2||player.f.ftype==3)
@@ -1927,7 +1927,7 @@ addLayer("f", {
         205:{
             title:"85",
             description(){return "The factor of x is raised to ^1.075."},
-            cost(){return new Decimal(3)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -1950,7 +1950,7 @@ addLayer("f", {
         211:{
             title:"91",
             description(){return "1.5 cubes count as one in cube price formula."},
-            cost(){return new Decimal(9)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&player.f.ftype==2
@@ -1973,7 +1973,7 @@ addLayer("f", {
         212:{
             title:"91",
             description(){return "Add 1.5 to base factor for each level of factor charger."},
-            cost(){return new Decimal(3)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -1998,7 +1998,7 @@ addLayer("f", {
         213:{
             title:"92",
             description(){return "Base cube req is square-rooted."},
-            cost(){return new Decimal(6)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -2021,7 +2021,7 @@ addLayer("f", {
         221:{
             title:"101",
             description(){return hasChallenge("f",61) ? `Add a number to x based on the level of factor charger and double point gain.`:player.f.randtext},
-            cost(){return new Decimal(6)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&player.f.ftype==2
@@ -2051,7 +2051,7 @@ addLayer("f", {
         222:{
             title:"101",
             description(){return "Add 0.02 to base k."},
-            cost(){return new Decimal(6)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -2074,7 +2074,7 @@ addLayer("f", {
         223:{
             title:"102",
             description(){return "Unlock a challenge."},
-            cost(){return new Decimal(11)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -2097,7 +2097,7 @@ addLayer("f", {
         231:{
             title:"111",
             description(){return `Reduce the cost scaling of cubes by 0.075`},
-            cost(){return new Decimal(10)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&player.f.ftype==2
@@ -2120,7 +2120,7 @@ addLayer("f", {
         232:{
             title:"112",
             description(){return `Divide the cost of cubes based on unspent cubes.`},
-            cost(){return new Decimal(44)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&player.f.ftype==2
@@ -2145,7 +2145,7 @@ addLayer("f", {
         233:{
             title:"111",
             description(){return "Unlock a challenge."},
-            cost(){return new Decimal(25)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -2168,7 +2168,7 @@ addLayer("f", {
         234:{
             title:"112",
             description(){return "Add a number to the adder of x based on unspent cubes."},
-            cost(){return new Decimal(7)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -2193,7 +2193,7 @@ addLayer("f", {
         241:{
             title:"121",
             description(){return `You can upgrade your function.`},
-            cost(){return new Decimal(100)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",125)||player.f.isstud)&&player.f.ftype==2
@@ -2216,7 +2216,7 @@ addLayer("f", {
         242:{
             title:"121",
             description(){return "The adder of x is raised to ^1.075."},
-            cost(){return new Decimal(9)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -2239,7 +2239,7 @@ addLayer("f", {
         243:{
             title:"122",
             description(){return "Unlock a challenge."},
-            cost(){return new Decimal(50)},
+            cost(){return new Decimal(0)},
             currencyDisplayName:"cubes",
             unlocked(){ 
                 return (hasUpgrade("f",285)&&player.f.isstud)&&player.f.ftype==3
@@ -2262,7 +2262,7 @@ addLayer("f", {
         251:{
             title:"I",
             description(){return "Generate 1.1 points per second."},
-            cost(){return new Decimal(1)},
+            cost(){return new Decimal(0)},
             unlocked(){ 
                 return player.f.ftype==3
             },
@@ -2272,7 +2272,7 @@ addLayer("f", {
         252:{
             title:"II",
             description(){return "Add a number to x based on points."},
-            cost(){return new Decimal(10)},
+            cost(){return new Decimal(0)},
             unlocked(){ 
                 return hasUpgrade("f",251)&&player.f.ftype==3
             },
@@ -2284,7 +2284,7 @@ addLayer("f", {
         253:{
             title:"III",
             description(){return "Add a number to the factor of x based on points."},
-            cost(){return new Decimal(25)},
+            cost(){return new Decimal(1)},
             unlocked(){ 
                 return hasUpgrade("f",252)&&player.f.ftype==3
             },
@@ -2296,7 +2296,7 @@ addLayer("f", {
         254:{
             title:"IV",
             description(){return "Divide the cost of charging multiplier based on points."},
-            cost(){return new Decimal(50)},
+            cost(){return new Decimal(1)},
             unlocked(){
                 return hasUpgrade("f",253)&&player.f.ftype==3
             },
@@ -2308,7 +2308,7 @@ addLayer("f", {
         255:{
             title:"V",
             description(){return "Divide the cost of charging adder based on points."},
-            cost(){return new Decimal(80)},
+            cost(){return new Decimal(1)},
             unlocked(){
                 return hasUpgrade("f",254)&&player.f.ftype==3
             },
@@ -2320,7 +2320,7 @@ addLayer("f", {
         261:{
             title:"VI",
             description(){return "Add a number to x based on the factor of x."},
-            cost(){return new Decimal(45)},
+            cost(){return new Decimal(1)},
             unlocked(){
                 return hasUpgrade("f",255)&&player.f.ftype==3
             },
@@ -2332,7 +2332,7 @@ addLayer("f", {
         262:{
             title:"VII",
             description(){return "Add a number to the factor of x based on the adder of x."},
-            cost(){return new Decimal(70)},
+            cost(){return new Decimal(1)},
             unlocked(){
                 return hasUpgrade("f",261)&&player.f.ftype==3
             },
@@ -2344,7 +2344,7 @@ addLayer("f", {
         263:{
             title:"VIII",
             description(){return "Add 0.005 to base k."},
-            cost(){return new Decimal(91)},
+            cost(){return new Decimal(1)},
             unlocked(){
                 return hasUpgrade("f",262)&&player.f.ftype==3
             },
@@ -2354,7 +2354,7 @@ addLayer("f", {
         264:{
             title:"IX",
             description(){return "Expand formula is better."},
-            cost(){return new Decimal(125)},
+            cost(){return new Decimal(1)},
             unlocked(){
                 return hasUpgrade("f",263)&&player.f.ftype==3
             },
@@ -2376,7 +2376,7 @@ addLayer("f", {
         271:{
             title:"XI",
             description(){return "Boost the adder of x based on itself."},
-            cost(){return new Decimal(350)},
+            cost(){return new Decimal(40)},
             unlocked(){
                 return hasUpgrade("f",265)&&player.f.ftype==3
             },
@@ -2388,7 +2388,7 @@ addLayer("f", {
         272:{
             title:"XII",
             description(){return "Boost the multiplier of x based on itself."},
-            cost(){return new Decimal(500)},
+            cost(){return new Decimal(30)},
             unlocked(){
                 return hasUpgrade("f",271)&&player.f.ftype==3
             },
@@ -2400,7 +2400,7 @@ addLayer("f", {
         273:{
             title:"XIII",
             description(){return "Add a number to k based on points."},
-            cost(){return new Decimal(700)},
+            cost(){return new Decimal(60)},
             unlocked(){
                 return hasUpgrade("f",272)&&player.f.ftype==3
             },
@@ -2412,7 +2412,7 @@ addLayer("f", {
         274:{
             title:"XIII",
             description(){return "Add a number to the effect exp. of charging adder based on its'level."},
-            cost(){return new Decimal(900)},
+            cost(){return new Decimal(10)},
             unlocked(){
                 return hasUpgrade("f",273)&&player.f.ftype==3
             },
@@ -2424,7 +2424,7 @@ addLayer("f", {
         275:{
             title:"XV",
             description(){return "Add a number to the effect exp. of charging multiplier based on its'level."},
-            cost(){return new Decimal(1300)},
+            cost(){return new Decimal(10)},
             unlocked(){
                 return hasUpgrade("f",274)&&player.f.ftype==3
             },
@@ -2436,7 +2436,7 @@ addLayer("f", {
         281:{
             title:"XVI",
             description(){return "Upgrade II,III,XI,XII's effects are stronger."},
-            cost(){return new Decimal(600)},
+            cost(){return new Decimal(10)},
             unlocked(){
                 return hasUpgrade("f",275)&&player.f.ftype==3
             },
@@ -2446,17 +2446,17 @@ addLayer("f", {
         282:{
             title:"XVII",
             description(){return "Add 0.005 to base k."},
-            cost(){return new Decimal(800)},
+            cost(){return new Decimal(1)},
             unlocked(){
                 return hasUpgrade("f",281)&&player.f.ftype==3
             },
-            canAfford(){return player.points.gte(800)},
+            canAfford(){return player.points.gte(1)},
             pay(){return player.points=player.points.minus(800)},
         },
         283:{
             title:"XVIII",
             description(){return "Points boost themselves."},
-            cost(){return new Decimal(1200)},
+            cost(){return new Decimal(1)},
             unlocked(){
                 return hasUpgrade("f",282)&&player.f.ftype==3
             },
@@ -2468,7 +2468,7 @@ addLayer("f", {
         284:{
             title:"XIX",
             description(){return "The adder of x is raised to ^(1+k)."},
-            cost(){return new Decimal(1600)},
+            cost(){return new Decimal(1)},
             unlocked(){
                 return hasUpgrade("f",283)&&player.f.ftype==3
             },
@@ -2480,7 +2480,7 @@ addLayer("f", {
         285:{
             title:"XIX",
             description(){return "Triple the multiplier of x and unlock some new studies."},
-            cost(){return new Decimal(4000)},
+            cost(){return new Decimal(0)},
             unlocked(){
                 return hasUpgrade("f",284)&&player.f.ftype==3
             },
